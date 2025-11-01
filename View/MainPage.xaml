@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MonkeyFinder.View.MainPage"
+             xmlns:model="clr-namespace:MonkeyFinder.Model">
+<CollectionView >
+    
+    <CollectionView.ItemsSource>
+        <x:Array Type="{x:Type model:Monkey}">
+            <model:Monkey Name="Baboon" Location="Africa" Image="baboon.png" />
+            <model:Monkey Name="Capuchin Monkey" Location="Central America" Image="capuchin.png" />
+            <model:Monkey Name="Blue Monkey" Location="Africa" Image="bluemonkey.png" />
+            <model:Monkey Name="Squirrel Monkey" Location="Central America" Image="squirrelmonkey.png" />
+            <model:Monkey Name="Golden Lion Tamarin" Location="South America" Image="goldenliontamarin.png" />
+            <model:Monkey Name="Howler Monkey" Location="South America" Image="howlermonkey.png" />
+            <model:Monkey Name="Japanese Macaque" Location="Japan" Image="japanesemacaque.png" />
+            <model:Monkey Name="Mandrill" Location="Africa" Image="mandrill.png" />
+            <model:Monkey Name="Proboscis Monkey" Location="Borneo" Image="https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/henry.jpg" />
+            <model:Monkey Name="Spider Monkey" Location="Central America" Image="https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/henry.jpg" />
+            <model:Monkey Name="Tiger Tamarin" Location="South America" Image="https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/henry.jpg" />
+        </x:Array>
+    </CollectionView.ItemsSource>
+    <CollectionView.ItemTemplate>
+        <DataTemplate x:DataType="model:Monkey">
+            <HorizontalStackLayout Padding="20" Spacing="50">
+                <Image Source="{Binding Image}" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+                <VerticalStackLayout Padding="10" Spacing="5">
+                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="{Binding Location}" FontSize="14" TextColor="Gray" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </DataTemplate>
+    </CollectionView.ItemTemplate>
+ </CollectionView>
+
+</ContentPage>
